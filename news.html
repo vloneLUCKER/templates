@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MERIDIAN — News & Journalism</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Epilogue:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky: #ebf4fd;
+        --sky-mid: #d0e8f8;
+        --sky-deep: #a8d4f0;
+        --azure: #2b7dc4;
+        --azure-dark: #1a5a96;
+        --ink: #0d1f35;
+        --ink-mid: #2c3e55;
+        --slate: #5c7a96;
+        --mist: #f0f7fc;
+        --white: #ffffff;
+        --border: #c8dff0;
+        --accent: #e8531a;
+        --accent2: #1abc9c;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--mist);
+        color: var(--ink);
+        font-family: "Epilogue", sans-serif;
+        font-weight: 300;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ── TOP BAR ── */
+      .topbar {
+        background: var(--ink);
+        color: rgba(255, 255, 255, 0.65);
+        padding: 8px 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        animation: fadeDown 0.5s ease both;
+      }
+      .topbar-date {
+      }
+      .topbar-links {
+        display: flex;
+        gap: 24px;
+      }
+      .topbar-links a {
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .topbar-links a:hover {
+        color: var(--sky-deep);
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--white);
+        border-bottom: 3px solid var(--azure);
+        box-shadow: 0 2px 20px rgba(43, 125, 196, 0.12);
+        animation: fadeDown 0.6s 0.1s ease both;
+      }
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 48px;
+        height: 68px;
+      }
+      .nav-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 30px;
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--ink);
+        text-decoration: none;
+        position: relative;
+      }
+      .nav-logo span {
+        color: var(--azure);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 0;
+        list-style: none;
+      }
+      .nav-links a {
+        display: block;
+        padding: 0 18px;
+        height: 68px;
+        line-height: 68px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--ink-mid);
+        text-decoration: none;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -3px;
+        transition:
+          color 0.25s,
+          border-color 0.25s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--azure);
+        border-color: var(--azure);
+      }
+      .nav-links a.active {
+        font-weight: 600;
+      }
+
+      .nav-right {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--border);
+        background: var(--sky);
+        padding: 8px 14px;
+        border-radius: 2px;
+      }
+      .search-box input {
+        border: none;
+        background: none;
+        outline: none;
+        font-family: "Epilogue", sans-serif;
+        font-size: 13px;
+        color: var(--ink);
+        width: 160px;
+      }
+      .search-box input::placeholder {
+        color: var(--slate);
+      }
+      .search-icon {
+        color: var(--slate);
+        font-size: 14px;
+      }
+      .btn-subscribe-nav {
+        background: var(--azure);
+        color: white;
+        border: none;
+        cursor: pointer;
+        padding: 9px 22px;
+        font-family: "Epilogue", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition:
+          background 0.25s,
+          transform 0.15s;
+      }
+      .btn-subscribe-nav:hover {
+        background: var(--azure-dark);
+        transform: translateY(-1px);
+      }
+
+      /* ── BREAKING TICKER ── */
+      .breaking {
+        background: var(--azure);
+        color: white;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        height: 36px;
+      }
+      .breaking-label {
+        background: var(--accent);
+        color: white;
+        padding: 0 18px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .ticker-track {
+        display: flex;
+        gap: 60px;
+        white-space: nowrap;
+        animation: ticker 30s linear infinite;
+        padding-left: 32px;
+      }
+      @keyframes ticker {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .ticker-item {
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        opacity: 0.92;
+      }
+      .ticker-sep {
+        color: rgba(255, 255, 255, 0.4);
+        margin: 0 8px;
+      }
+
+      /* ── HERO GRID ── */
+      .hero-section {
+        padding: 40px 48px 0;
+        animation: fadeUp 0.8s 0.2s ease both;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        grid-template-rows: auto auto;
+        gap: 2px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+
+      /* Feature story */
+      .story-feature {
+        grid-row: 1 / 3;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        min-height: 520px;
+        background: var(--sky-mid);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .story-feature-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          160deg,
+          #a8d4f0 0%,
+          #5ba8d8 40%,
+          #1a5a96 100%
+        );
+      }
+      /* SVG decorative pattern */
+      .story-feature-bg svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .story-feature-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(13, 31, 53, 0.88) 0%,
+          rgba(13, 31, 53, 0.3) 55%,
+          transparent 100%
+        );
+      }
+      .story-feature-content {
+        position: relative;
+        padding: 40px;
+        color: white;
+      }
+      .story-cat {
+        display: inline-block;
+        background: var(--accent);
+        color: white;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        margin-bottom: 16px;
+      }
+      .story-cat.world {
+        background: var(--azure);
+      }
+      .story-cat.tech {
+        background: #6b46c1;
+      }
+      .story-cat.climate {
+        background: var(--accent2);
+        color: var(--ink);
+      }
+      .story-cat.economy {
+        background: #e8a31a;
+        color: var(--ink);
+      }
+
+      .story-feature-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(26px, 3vw, 40px);
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 12px;
+      }
+      .story-feature-sub {
+        font-size: 14px;
+        opacity: 0.8;
+        line-height: 1.7;
+        max-width: 520px;
+        margin-bottom: 20px;
+      }
+      .story-meta {
+        font-size: 11px;
+        opacity: 0.6;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      /* Side stories */
+      .story-side {
+        background: var(--white);
+        padding: 28px 28px 24px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-left: none;
+        transition: background 0.2s;
+      }
+      .story-side:hover {
+        background: var(--sky);
+      }
+      .story-side:first-of-type {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .story-side-title {
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin: 10px 0 10px;
+        color: var(--ink);
+        transition: color 0.2s;
+      }
+      .story-side:hover .story-side-title {
+        color: var(--azure);
+      }
+      .story-side-img {
+        width: 100%;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .story-side-img-fill {
+        width: 100%;
+        height: 100%;
+      }
+      .story-side-excerpt {
+        font-size: 13px;
+        color: var(--slate);
+        line-height: 1.7;
+        margin-bottom: 14px;
+      }
+      .story-side-meta {
+        font-size: 11px;
+        color: var(--slate);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      /* ── SECTION LABEL ── */
+      .section {
+        padding: 48px 48px;
+      }
+      .section-label {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 32px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid var(--border);
+      }
+      .section-label h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .section-label-line {
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .section-label a {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--azure);
+        text-decoration: none;
+        transition: color 0.2s;
+        white-space: nowrap;
+      }
+      .section-label a:hover {
+        color: var(--azure-dark);
+      }
+
+      /* ── NEWS GRID ── */
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+
+      .news-card {
+        background: var(--white);
+        cursor: pointer;
+        border: 1px solid var(--border);
+        transition:
+          box-shadow 0.3s,
+          transform 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+      .news-card:hover {
+        box-shadow: 0 8px 32px rgba(43, 125, 196, 0.14);
+        transform: translateY(-4px);
+      }
+
+      .news-card-img {
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        background: var(--sky-mid);
+      }
+      .news-card-img-fill {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s ease;
+      }
+      .news-card:hover .news-card-img-fill {
+        transform: scale(1.05);
+      }
+
+      .news-card-body {
+        padding: 20px 20px 18px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .news-card-title {
+        font-family: "Playfair Display", serif;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.35;
+        margin: 10px 0 10px;
+        color: var(--ink);
+        transition: color 0.2s;
+      }
+      .news-card:hover .news-card-title {
+        color: var(--azure);
+      }
+      .news-card-excerpt {
+        font-size: 13px;
+        color: var(--slate);
+        line-height: 1.7;
+        flex: 1;
+        margin-bottom: 16px;
+      }
+      .news-card-meta {
+        font-size: 11px;
+        color: var(--slate);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .read-time {
+        color: var(--azure);
+      }
+
+      /* ── TWO-COL LAYOUT ── */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 32px;
+        align-items: start;
+      }
+
+      /* ── LIST NEWS ── */
+      .list-news {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .list-item {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 18px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .list-item:first-child {
+        padding-top: 0;
+      }
+      .list-item:hover {
+      }
+      .list-item-img {
+        aspect-ratio: 1;
+        overflow: hidden;
+        background: var(--sky-mid);
+        flex-shrink: 0;
+      }
+      .list-item-img-fill {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.4s;
+      }
+      .list-item:hover .list-item-img-fill {
+        transform: scale(1.06);
+      }
+      .list-item-title {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--ink);
+        margin-bottom: 6px;
+        transition: color 0.2s;
+      }
+      .list-item:hover .list-item-title {
+        color: var(--azure);
+      }
+      .list-item-meta {
+        font-size: 11px;
+        color: var(--slate);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* ── SIDEBAR ── */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .sidebar-widget {
+        background: var(--white);
+        border: 1px solid var(--border);
+        padding: 24px;
+      }
+      .widget-title {
+        font-family: "Playfair Display", serif;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink);
+        padding-bottom: 14px;
+        border-bottom: 2px solid var(--azure);
+        margin-bottom: 20px;
+      }
+
+      /* Trending */
+      .trending-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .trending-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        cursor: pointer;
+      }
+      .trending-num {
+        font-family: "Playfair Display", serif;
+        font-size: 24px;
+        font-weight: 900;
+        color: var(--border);
+        line-height: 1;
+        flex-shrink: 0;
+        width: 28px;
+        transition: color 0.2s;
+      }
+      .trending-item:hover .trending-num {
+        color: var(--azure);
+      }
+      .trending-text {
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.45;
+        color: var(--ink-mid);
+        transition: color 0.2s;
+      }
+      .trending-item:hover .trending-text {
+        color: var(--azure);
+      }
+
+      /* Weather */
+      .weather-display {
+        text-align: center;
+        padding: 8px 0;
+      }
+      .weather-temp {
+        font-family: "Playfair Display", serif;
+        font-size: 52px;
+        font-weight: 300;
+        color: var(--azure);
+        line-height: 1;
+      }
+      .weather-city {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--slate);
+        margin: 8px 0 4px;
+      }
+      .weather-desc {
+        font-size: 14px;
+        color: var(--ink-mid);
+      }
+      .weather-row {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+      }
+      .weather-stat {
+        text-align: center;
+      }
+      .weather-stat-val {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .weather-stat-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--slate);
+      }
+
+      /* Newsletter sidebar */
+      .newsletter-widget {
+        background: linear-gradient(
+          135deg,
+          var(--azure) 0%,
+          var(--azure-dark) 100%
+        );
+        border: none;
+        color: white;
+      }
+      .newsletter-widget .widget-title {
+        color: white;
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .newsletter-widget p {
+        font-size: 13px;
+        opacity: 0.8;
+        margin-bottom: 16px;
+        line-height: 1.7;
+      }
+      .nl-input {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-family: "Epilogue", sans-serif;
+        font-size: 13px;
+        outline: none;
+        margin-bottom: 10px;
+        transition: border-color 0.2s;
+      }
+      .nl-input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .nl-input:focus {
+        border-color: rgba(255, 255, 255, 0.7);
+      }
+      .nl-btn {
+        width: 100%;
+        padding: 11px;
+        background: white;
+        color: var(--azure);
+        border: none;
+        cursor: pointer;
+        font-family: "Epilogue", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: background 0.2s;
+      }
+      .nl-btn:hover {
+        background: var(--sky-mid);
+      }
+
+      /* ── OPINION SECTION ── */
+      .opinion-bg {
+        background: var(--sky);
+      }
+      .opinion-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .opinion-card {
+        background: var(--white);
+        padding: 32px 28px;
+        border: 1px solid var(--border);
+        border-top: 4px solid var(--azure);
+        cursor: pointer;
+        transition:
+          box-shadow 0.3s,
+          transform 0.25s;
+      }
+      .opinion-card:hover {
+        box-shadow: 0 8px 28px rgba(43, 125, 196, 0.12);
+        transform: translateY(-3px);
+      }
+      .opinion-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--sky-deep), var(--azure));
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: white;
+      }
+      .opinion-author {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 2px;
+      }
+      .opinion-role {
+        font-size: 11px;
+        color: var(--slate);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 16px;
+      }
+      .opinion-title {
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--ink);
+        margin-bottom: 12px;
+        transition: color 0.2s;
+      }
+      .opinion-card:hover .opinion-title {
+        color: var(--azure);
+      }
+      .opinion-excerpt {
+        font-size: 13px;
+        color: var(--slate);
+        line-height: 1.7;
+      }
+
+      /* ── AD STRIP ── */
+      .ad-strip {
+        margin: 0 48px;
+        background: linear-gradient(
+          90deg,
+          var(--sky) 0%,
+          var(--sky-mid) 50%,
+          var(--sky) 100%
+        );
+        border: 1px dashed var(--sky-deep);
+        padding: 20px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        text-align: center;
+      }
+      .ad-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--slate);
+        opacity: 0.7;
+      }
+      .ad-headline {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-style: italic;
+        color: var(--azure-dark);
+      }
+      .ad-cta {
+        background: var(--azure);
+        color: white;
+        padding: 10px 24px;
+        border: none;
+        cursor: pointer;
+        font-family: "Epilogue", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: background 0.2s;
+      }
+      .ad-cta:hover {
+        background: var(--azure-dark);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--ink);
+        color: rgba(255, 255, 255, 0.65);
+        padding: 64px 48px 32px;
+        margin-top: 64px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 48px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer-brand-name {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: white;
+        display: block;
+        margin-bottom: 14px;
+      }
+      .footer-brand-name span {
+        color: var(--sky-deep);
+      }
+      .footer-tagline {
+        font-size: 13px;
+        line-height: 1.8;
+        opacity: 0.55;
+        margin-bottom: 24px;
+        max-width: 220px;
+      }
+      .footer-social {
+        display: flex;
+        gap: 10px;
+      }
+      .fsoc {
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.55);
+        text-decoration: none;
+        transition: all 0.25s;
+      }
+      .fsoc:hover {
+        border-color: var(--sky-deep);
+        color: var(--sky-deep);
+      }
+
+      .footer-col h4 {
+        font-size: 11px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--sky-deep);
+        margin-bottom: 20px;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col li {
+        margin-bottom: 10px;
+      }
+      .footer-col a {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        opacity: 0.4;
+      }
+
+      /* Image fill styles */
+      .fill-hero {
+        background: linear-gradient(
+          160deg,
+          #7ec8e3 0%,
+          #2b7dc4 60%,
+          #1a4a7a 100%
+        );
+      }
+      .fill-side1 {
+        background: linear-gradient(135deg, #b8d8f0 0%, #6aaad8 100%);
+      }
+      .fill-side2 {
+        background: linear-gradient(135deg, #c8e4f8 0%, #7abce8 100%);
+      }
+      .fill-card1 {
+        background: linear-gradient(135deg, #d0e8f8 0%, #90c4e8 100%);
+      }
+      .fill-card2 {
+        background: linear-gradient(135deg, #bcd8f0 0%, #78b8e0 100%);
+      }
+      .fill-card3 {
+        background: linear-gradient(135deg, #c4dcf4 0%, #88bcea 100%);
+      }
+      .fill-card4 {
+        background: linear-gradient(135deg, #d8eaf8 0%, #98c4ec 100%);
+      }
+      .fill-list1 {
+        background: linear-gradient(135deg, #c0d8f0 0%, #80b4e0 100%);
+      }
+      .fill-list2 {
+        background: linear-gradient(135deg, #cadeee 0%, #8abce0 100%);
+      }
+      .fill-list3 {
+        background: linear-gradient(135deg, #c8dcf0 0%, #84b8e0 100%);
+      }
+      .fill-list4 {
+        background: linear-gradient(135deg, #d4e4f4 0%, #8cc0e8 100%);
+      }
+      .fill-list5 {
+        background: linear-gradient(135deg, #bcdaf0 0%, #7cb4e0 100%);
+      }
+
+      /* decorative SVG used in hero bg */
+    </style>
+  </head>
+  <body>
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <span class="topbar-date"
+        >Friday, March 13, 2026 &nbsp;·&nbsp; London Edition</span
+      >
+      <div class="topbar-links">
+        <a href="#">Print Edition</a>
+        <a href="#">Video</a>
+        <a href="#">Podcasts</a>
+        <a href="#">Sign In</a>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">Meri<span>dian</span></a>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">World</a></li>
+          <li><a href="#">Politics</a></li>
+          <li><a href="#">Economy</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Climate</a></li>
+          <li><a href="#">Culture</a></li>
+          <li><a href="#">Sport</a></li>
+          <li><a href="#">Opinion</a></li>
+        </ul>
+        <div class="nav-right">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" placeholder="Search stories…" />
+          </div>
+          <button class="btn-subscribe-nav">Subscribe</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- BREAKING TICKER -->
+    <div class="breaking">
+      <div class="breaking-label">Breaking</div>
+      <div class="ticker-track">
+        <span class="ticker-item"
+          >Global leaders convene in Brussels for emergency climate summit</span
+        >
+        <span class="ticker-sep">◆</span>
+        <span class="ticker-item"
+          >Markets steady after Fed signals pause in rate cycle</span
+        >
+        <span class="ticker-sep">◆</span>
+        <span class="ticker-item"
+          >New deep-sea ecosystem discovered off the coast of Madagascar</span
+        >
+        <span class="ticker-sep">◆</span>
+        <span class="ticker-item"
+          >UK election polling narrows to three-point margin with six weeks
+          remaining</span
+        >
+        <span class="ticker-sep">◆</span>
+        <span class="ticker-item"
+          >Global leaders convene in Brussels for emergency climate summit</span
+        >
+        <span class="ticker-sep">◆</span>
+        <span class="ticker-item"
+          >Markets steady after Fed signals pause in rate cycle</span
+        >
+        <span class="ticker-sep">◆</span>
+        <span class="ticker-item"
+          >New deep-sea ecosystem discovered off the coast of Madagascar</span
+        >
+        <span class="ticker-sep">◆</span>
+        <span class="ticker-item"
+          >UK election polling narrows to three-point margin with six weeks
+          remaining</span
+        >
+        <span class="ticker-sep">◆</span>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+      <div class="hero-grid">
+        <!-- Feature story -->
+        <div class="story-feature">
+          <div class="story-feature-bg">
+            <svg
+              viewBox="0 0 800 520"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <defs>
+                <radialGradient id="rg1" cx="30%" cy="30%" r="60%">
+                  <stop offset="0%" stop-color="#7EC8E3" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#1A4A7A" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="rg2" cx="80%" cy="70%" r="50%">
+                  <stop offset="0%" stop-color="#A8D4F0" stop-opacity="0.5" />
+                  <stop offset="100%" stop-color="#1A5A96" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="800" height="520" fill="#1A5A96" />
+              <circle cx="200" cy="160" r="280" fill="url(#rg1)" />
+              <circle cx="640" cy="380" r="200" fill="url(#rg2)" />
+              <!-- Grid lines -->
+              <line
+                x1="0"
+                y1="104"
+                x2="800"
+                y2="104"
+                stroke="rgba(255,255,255,0.04)"
+                stroke-width="1"
+              />
+              <line
+                x1="0"
+                y1="208"
+                x2="800"
+                y2="208"
+                stroke="rgba(255,255,255,0.04)"
+                stroke-width="1"
+              />
+              <line
+                x1="0"
+                y1="312"
+                x2="800"
+                y2="312"
+                stroke="rgba(255,255,255,0.04)"
+                stroke-width="1"
+              />
+              <line
+                x1="0"
+                y1="416"
+                x2="800"
+                y2="416"
+                stroke="rgba(255,255,255,0.04)"
+                stroke-width="1"
+              />
+              <line
+                x1="160"
+                y1="0"
+                x2="160"
+                y2="520"
+                stroke="rgba(255,255,255,0.04)"
+                stroke-width="1"
+              />
+              <line
+                x1="320"
+                y1="0"
+                x2="320"
+                y2="520"
+                stroke="rgba(255,255,255,0.04)"
+                stroke-width="1"
+              />
+              <line
+                x1="480"
+                y1="0"
+                x2="480"
+                y2="520"
+                stroke="rgba(255,255,255,0.04)"
+                stroke-width="1"
+              />
+              <line
+                x1="640"
+                y1="0"
+                x2="640"
+                y2="520"
+                stroke="rgba(255,255,255,0.04)"
+                stroke-width="1"
+              />
+              <!-- Abstract globe -->
+              <circle
+                cx="560"
+                cy="220"
+                r="160"
+                fill="none"
+                stroke="rgba(168,212,240,0.18)"
+                stroke-width="1.5"
+              />
+              <ellipse
+                cx="560"
+                cy="220"
+                rx="160"
+                ry="60"
+                fill="none"
+                stroke="rgba(168,212,240,0.12)"
+                stroke-width="1"
+              />
+              <ellipse
+                cx="560"
+                cy="220"
+                rx="80"
+                ry="160"
+                fill="none"
+                stroke="rgba(168,212,240,0.12)"
+                stroke-width="1"
+              />
+              <circle
+                cx="560"
+                cy="220"
+                r="110"
+                fill="none"
+                stroke="rgba(168,212,240,0.1)"
+                stroke-width="1"
+              />
+              <!-- Dots -->
+              <circle cx="460" cy="180" r="4" fill="rgba(255,255,255,0.5)" />
+              <circle cx="620" cy="160" r="3" fill="rgba(255,255,255,0.4)" />
+              <circle cx="540" cy="290" r="5" fill="rgba(232,83,26,0.8)" />
+              <line
+                x1="460"
+                y1="180"
+                x2="540"
+                y2="290"
+                stroke="rgba(255,255,255,0.2)"
+                stroke-width="1"
+                stroke-dasharray="4,4"
+              />
+              <line
+                x1="620"
+                y1="160"
+                x2="540"
+                y2="290"
+                stroke="rgba(255,255,255,0.2)"
+                stroke-width="1"
+                stroke-dasharray="4,4"
+              />
+            </svg>
+          </div>
+          <div class="story-feature-overlay"></div>
+          <div class="story-feature-content">
+            <span class="story-cat world">World</span>
+            <h1 class="story-feature-title">
+              Climate Summit Fails to Reach Binding Agreement as Emissions
+              Deadline Looms
+            </h1>
+            <p class="story-feature-sub">
+              Delegates from 196 nations left Brussels without a consensus
+              framework, raising doubts about the 2030 carbon targets set in the
+              Helsinki Accord.
+            </p>
+            <div class="story-meta">
+              By Elena Marchetti &nbsp;·&nbsp; 2 hours ago &nbsp;·&nbsp; 6 min
+              read
+            </div>
+          </div>
+        </div>
+
+        <!-- Side story 1 -->
+        <div class="story-side">
+          <div>
+            <div class="story-side-img">
+              <div class="fill-side1 story-side-img-fill"></div>
+            </div>
+            <span class="story-cat economy">Economy</span>
+            <div class="story-side-title">
+              Federal Reserve Holds Rates as Inflation Cools Below 2.4%
+            </div>
+            <p class="story-side-excerpt">
+              The FOMC voted unanimously to hold, with chair signalling two
+              possible cuts before year-end if data permits.
+            </p>
+          </div>
+          <div class="story-side-meta">
+            James Okafor &nbsp;·&nbsp; 4 hrs ago
+          </div>
+        </div>
+
+        <!-- Side story 2 -->
+        <div class="story-side">
+          <div>
+            <div class="story-side-img">
+              <div class="fill-side2 story-side-img-fill"></div>
+            </div>
+            <span class="story-cat tech">Technology</span>
+            <div class="story-side-title">
+              The New AI Race: Why Every Continent Now Has a Frontier Lab
+            </div>
+            <p class="story-side-excerpt">
+              From Seoul to São Paulo, governments are backing national AI
+              champions with unprecedented funding.
+            </p>
+          </div>
+          <div class="story-side-meta">Priya Nair &nbsp;·&nbsp; 6 hrs ago</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LATEST NEWS GRID -->
+    <section class="section">
+      <div class="section-label">
+        <h2>Latest News</h2>
+        <div class="section-label-line"></div>
+        <a href="#">All Stories →</a>
+      </div>
+      <div class="news-grid">
+        <div class="news-card">
+          <div class="news-card-img">
+            <div class="fill-card1 news-card-img-fill"></div>
+          </div>
+          <div class="news-card-body">
+            <span class="story-cat climate">Climate</span>
+            <div class="news-card-title">
+              Deep Ocean Warming Accelerates at Rate Not Seen in 10,000 Years
+            </div>
+            <p class="news-card-excerpt">
+              New readings from the Argo float network show bottom-water
+              temperatures rising 40% faster than 2020 projections.
+            </p>
+            <div class="news-card-meta">
+              <span>Sophie Laurent · 1h ago</span
+              ><span class="read-time">4 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <div class="news-card-img">
+            <div class="fill-card2 news-card-img-fill"></div>
+          </div>
+          <div class="news-card-body">
+            <span class="story-cat">Politics</span>
+            <div class="news-card-title">
+              Opposition Leader Calls for Snap Election Amid Cabinet Scandal
+            </div>
+            <p class="news-card-excerpt">
+              Three ministers have now resigned over a procurement
+              investigation, intensifying pressure on the prime minister.
+            </p>
+            <div class="news-card-meta">
+              <span>Tom Hartley · 2h ago</span
+              ><span class="read-time">5 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <div class="news-card-img">
+            <div class="fill-card3 news-card-img-fill"></div>
+          </div>
+          <div class="news-card-body">
+            <span class="story-cat tech">Technology</span>
+            <div class="news-card-title">
+              Quantum Processor Achieves 1,000-Qubit Milestone in Lab Test
+            </div>
+            <p class="news-card-excerpt">
+              Researchers say the breakthrough could bring fault-tolerant
+              quantum computing within five years.
+            </p>
+            <div class="news-card-meta">
+              <span>Aiko Tanaka · 3h ago</span
+              ><span class="read-time">3 min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <div class="news-card-img">
+            <div class="fill-card4 news-card-img-fill"></div>
+          </div>
+          <div class="news-card-body">
+            <span class="story-cat economy">Economy</span>
+            <div class="news-card-title">
+              Global Supply Chains Rewiring as Companies Shift Away From
+              Single-Source Risk
+            </div>
+            <p class="news-card-excerpt">
+              A survey of 500 multinationals shows 72% have added at least two
+              new supplier regions since 2023.
+            </p>
+            <div class="news-card-meta">
+              <span>Marco Rossi · 5h ago</span
+              ><span class="read-time">6 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD STRIP -->
+    <div class="ad-strip">
+      <span class="ad-label">Advertisement</span>
+      <span class="ad-headline"
+        >"The most trusted name in global journalism."</span
+      >
+      <button class="ad-cta">Get Full Access</button>
+    </div>
+
+    <!-- WORLD NEWS + SIDEBAR -->
+    <section class="section">
+      <div class="two-col">
+        <div>
+          <div class="section-label">
+            <h2>World & Politics</h2>
+            <div class="section-label-line"></div>
+            <a href="#">More →</a>
+          </div>
+          <div class="list-news">
+            <div class="list-item">
+              <div class="list-item-img">
+                <div class="fill-list1 list-item-img-fill"></div>
+              </div>
+              <div>
+                <span class="story-cat world">World</span>
+                <div class="list-item-title">
+                  ASEAN Nations Form Joint Maritime Security Pact After South
+                  China Sea Incident
+                </div>
+                <div class="list-item-meta">
+                  Nadia Hassan &nbsp;·&nbsp; 3 hours ago &nbsp;·&nbsp; 5 min
+                  read
+                </div>
+              </div>
+            </div>
+
+            <div class="list-item">
+              <div class="list-item-img">
+                <div class="fill-list2 list-item-img-fill"></div>
+              </div>
+              <div>
+                <span class="story-cat">Politics</span>
+                <div class="list-item-title">
+                  European Parliament Passes Landmark Digital Identity Bill With
+                  72% Majority
+                </div>
+                <div class="list-item-meta">
+                  Lars Bjornsen &nbsp;·&nbsp; 5 hours ago &nbsp;·&nbsp; 4 min
+                  read
+                </div>
+              </div>
+            </div>
+
+            <div class="list-item">
+              <div class="list-item-img">
+                <div class="fill-list3 list-item-img-fill"></div>
+              </div>
+              <div>
+                <span class="story-cat climate">Climate</span>
+                <div class="list-item-title">
+                  Pacific Island Nations Demand Reparations Fund at
+                  International Court Hearing
+                </div>
+                <div class="list-item-meta">
+                  Sione Taufa &nbsp;·&nbsp; 7 hours ago &nbsp;·&nbsp; 6 min read
+                </div>
+              </div>
+            </div>
+
+            <div class="list-item">
+              <div class="list-item-img">
+                <div class="fill-list4 list-item-img-fill"></div>
+              </div>
+              <div>
+                <span class="story-cat economy">Economy</span>
+                <div class="list-item-title">
+                  IMF Revises Global Growth Forecast Upward to 3.2% Citing
+                  Emerging Markets
+                </div>
+                <div class="list-item-meta">
+                  Chiara Bianchi &nbsp;·&nbsp; 8 hours ago &nbsp;·&nbsp; 4 min
+                  read
+                </div>
+              </div>
+            </div>
+
+            <div class="list-item">
+              <div class="list-item-img">
+                <div class="fill-list5 list-item-img-fill"></div>
+              </div>
+              <div>
+                <span class="story-cat tech">Technology</span>
+                <div class="list-item-title">
+                  Silicon Valley Faces Wave of Antitrust Investigations Across
+                  Three Continents
+                </div>
+                <div class="list-item-meta">
+                  David Chen &nbsp;·&nbsp; 10 hours ago &nbsp;·&nbsp; 7 min read
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+          <!-- Trending -->
+          <div class="sidebar-widget">
+            <div class="widget-title">Trending Now</div>
+            <ul class="trending-list">
+              <li class="trending-item">
+                <span class="trending-num">01</span>
+                <span class="trending-text"
+                  >Climate Summit Collapses Without Agreement</span
+                >
+              </li>
+              <li class="trending-item">
+                <span class="trending-num">02</span>
+                <span class="trending-text"
+                  >Fed Holds Rates — What It Means for Mortgages</span
+                >
+              </li>
+              <li class="trending-item">
+                <span class="trending-num">03</span>
+                <span class="trending-text"
+                  >Quantum Computing Breakthrough Explained</span
+                >
+              </li>
+              <li class="trending-item">
+                <span class="trending-num">04</span>
+                <span class="trending-text"
+                  >The Shrinking Middle Class: A Data Investigation</span
+                >
+              </li>
+              <li class="trending-item">
+                <span class="trending-num">05</span>
+                <span class="trending-text"
+                  >Inside the New Space Race Between Private Giants</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Weather -->
+          <div class="sidebar-widget">
+            <div class="widget-title">Today's Weather</div>
+            <div class="weather-display">
+              <div class="weather-temp">14°</div>
+              <div class="weather-city">London, UK</div>
+              <div class="weather-desc">Partly Cloudy</div>
+              <div class="weather-row">
+                <div class="weather-stat">
+                  <div class="weather-stat-val">78%</div>
+                  <div class="weather-stat-label">Humidity</div>
+                </div>
+                <div class="weather-stat">
+                  <div class="weather-stat-val">12 km/h</div>
+                  <div class="weather-stat-label">Wind</div>
+                </div>
+                <div class="weather-stat">
+                  <div class="weather-stat-val">9°/ 16°</div>
+                  <div class="weather-stat-label">Low / High</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="sidebar-widget newsletter-widget">
+            <div class="widget-title">Morning Briefing</div>
+            <p>
+              The five stories that matter, in your inbox by 7 AM. Trusted by
+              400,000 readers.
+            </p>
+            <input
+              class="nl-input"
+              type="email"
+              placeholder="Enter your email…"
+            />
+            <button class="nl-btn">Get the Briefing</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPINION -->
+    <section class="section opinion-bg">
+      <div class="section-label">
+        <h2>Opinion & Analysis</h2>
+        <div class="section-label-line"></div>
+        <a href="#">All Opinion →</a>
+      </div>
+      <div class="opinion-grid">
+        <div class="opinion-card">
+          <div class="opinion-avatar">E</div>
+          <div class="opinion-author">Elena Marchetti</div>
+          <div class="opinion-role">Senior Correspondent, Climate</div>
+          <div class="opinion-title">
+            The Brussels Failure Will Haunt Us for Decades
+          </div>
+          <p class="opinion-excerpt">
+            When future generations ask who squandered the last real window to
+            act, they will read transcripts of this week's summit and weep.
+          </p>
+        </div>
+        <div class="opinion-card">
+          <div
+            class="opinion-avatar"
+            style="background: linear-gradient(135deg, #6b46c1, #2b7dc4)"
+          >
+            P
+          </div>
+          <div class="opinion-author">Prof. David Kwan</div>
+          <div class="opinion-role">Columnist, Economics</div>
+          <div class="opinion-title">
+            The Interest Rate Plateau Is Not a Victory Lap
+          </div>
+          <p class="opinion-excerpt">
+            Holding rates steady while housing remains unaffordable for a
+            generation is not stability — it is stagnation dressed in calm
+            language.
+          </p>
+        </div>
+        <div class="opinion-card">
+          <div
+            class="opinion-avatar"
+            style="background: linear-gradient(135deg, #e8531a, #c43820)"
+          >
+            S
+          </div>
+          <div class="opinion-author">Sunita Patel</div>
+          <div class="opinion-role">Technology Editor</div>
+          <div class="opinion-title">
+            We Should Be Afraid of Quantum — and Grateful Too
+          </div>
+          <p class="opinion-excerpt">
+            A 1,000-qubit machine is both the most exciting and most alarming
+            development in modern computing. Here's why both reactions are
+            correct.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div>
+          <span class="footer-brand-name">Meri<span>dian</span></span>
+          <p class="footer-tagline">
+            Reliable, independent journalism for a connected world. Established
+            1984.
+          </p>
+          <div class="footer-social">
+            <a href="#" class="fsoc">𝕏</a>
+            <a href="#" class="fsoc">in</a>
+            <a href="#" class="fsoc">fb</a>
+            <a href="#" class="fsoc">yt</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Sections</h4>
+          <ul>
+            <li><a href="#">World</a></li>
+            <li><a href="#">Politics</a></li>
+            <li><a href="#">Economy</a></li>
+            <li><a href="#">Technology</a></li>
+            <li><a href="#">Climate</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Culture</h4>
+          <ul>
+            <li><a href="#">Arts</a></li>
+            <li><a href="#">Film</a></li>
+            <li><a href="#">Books</a></li>
+            <li><a href="#">Music</a></li>
+            <li><a href="#">Sport</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Newsroom</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Advertise</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Subscribe</h4>
+          <ul>
+            <li><a href="#">Digital Access</a></li>
+            <li><a href="#">Print + Digital</a></li>
+            <li><a href="#">Student Rate</a></li>
+            <li><a href="#">Gift a Sub</a></li>
+            <li><a href="#">Manage Account</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Meridian Media Group. All rights reserved.</span>
+        <span
+          >Privacy Policy &nbsp;·&nbsp; Terms of Service &nbsp;·&nbsp; Cookie
+          Settings &nbsp;·&nbsp; Accessibility</span
+        >
+      </div>
+    </footer>
+  </body>
+</html>
